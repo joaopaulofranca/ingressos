@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 function decidir(string $caminho, string $versao): array
 {
-    $caminho = parse_url($caminho, PHP_URL_PATH);
+    $caminho = parse_url(
+        $caminho,
+        PHP_URL_PATH
+    );
 
     return match ($caminho) {
         '/' => [
