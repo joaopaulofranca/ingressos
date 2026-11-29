@@ -20,11 +20,6 @@ function decidir(string $caminho, string $versao): array
             'cabecalhos' => ['Content-Type' => 'application/json'],
             'corpo' => json_encode(['status' => 'ok', 'versao' => $versao], JSON_THROW_ON_ERROR),
         ],
-        '/teste' => [
-            'status' => 200,
-            'cabecalhos' => ['Content-Type' => 'application/json'],
-            'corpo' => json_encode(['status' => 'ok', 'versao' => $versao], JSON_THROW_ON_ERROR),
-        ],
         default => [
             'status' => 404,
             'cabecalhos' => ['Content-Type' => 'text/plain; charset=utf-8'],
