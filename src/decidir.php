@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 function decidir(string $caminho, string $versao): array
 {
-    $caminho = parse_url($caminho, PHP_URL_PATH);
+    $caminho = parse_url(
+        $caminho,
+        PHP_URL_PATH
+    );
 
     return match ($caminho) {
         '/' => [
@@ -13,6 +16,11 @@ function decidir(string $caminho, string $versao): array
             'corpo' => 'Ingressos',
         ],
         '/saude' => [
+            'status' => 200,
+            'cabecalhos' => ['Content-Type' => 'application/json'],
+            'corpo' => json_encode(['status' => 'ok', 'versao' => $versao], JSON_THROW_ON_ERROR),
+        ],
+        '/teste' => [
             'status' => 200,
             'cabecalhos' => ['Content-Type' => 'application/json'],
             'corpo' => json_encode(['status' => 'ok', 'versao' => $versao], JSON_THROW_ON_ERROR),
