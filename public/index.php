@@ -2,13 +2,16 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../src/decidir.php';
+require __DIR__.'/../vendor/autoload.php';
+
+use Ingressos\Decidir;
 
 try {
     $caminho = $_SERVER['REQUEST_URI'] ?? '/';
     $versao = getenv('APP_VERSAO');
 
-    $resposta = decidir(
+    $decidir = new Decidir();
+    $resposta = $decidir->decidir(
         is_string($caminho) ? $caminho : '/',
         is_string($versao) ? $versao : 'desconhecida',
     );
