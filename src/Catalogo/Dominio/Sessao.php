@@ -13,7 +13,7 @@ class Sessao
         public DateTimeImmutable $inicio,
         public Local $local,
         public StatusDaSessao $status,
-        array $setores,
+        public array $setores,
     ) {
 
     }
