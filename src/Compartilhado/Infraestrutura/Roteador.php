@@ -38,10 +38,13 @@ class Roteador
         }
 
         if ($metodosPermitidos !== []) {
-            return new Resposta(405, 'Metodo nao permitido', ['Allow' => implode(', ', $metodosPermitidos)]);
+            return new Resposta(405, 'Metodo nao permitido', [
+                'Content-Type' => 'text/plain; charset=utf-8',
+                'Allow' => implode(', ', array_unique($metodosPermitidos)),
+            ]);
         }
 
-        return new Resposta(404, 'Pagina nao encontrada');
+        return new Resposta(404, 'Pagina nao encontrada', ['Content-Type' => 'text/plain; charset=utf-8']);
     }
 
     private function verificarRota(string $rotaCadastrada, string $rotaUrl): ?array
@@ -58,7 +61,12 @@ class Roteador
 
             if ($this->isParametro($parte)) {
                 $parametroLimpo = trim($parte, '{}');
-                $parametros[$parametroLimpo] = $partesDaRotaUrl[$key];
+
+                if ($parametroLimpo === 'id' && !ctype_digit($partesDaRotaUrl[$key])) {
+                    return null;
+                }
+
+                $parametros[$parametroLimpo] = rawurldecode($partesDaRotaUrl[$key]);
 
                 continue;
             }
