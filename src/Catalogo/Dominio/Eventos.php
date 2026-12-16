@@ -6,7 +6,7 @@ namespace Ingressos\Catalogo\Dominio;
 
 interface Eventos
 {
-    public function todos(): array;
-    public function comId(int $id): ?Evento;
-    public function comSessao(int $idDaSessao): ?Evento;
+    public function buscarTodos(): array;
+    public function buscarPorId(int $id): ?Evento;
+    public function buscarPorSessao(int $idDaSessao): ?Evento;
 }
